@@ -1,0 +1,145 @@
+:root{
+  --bg:#0e1117;
+  --panel:#141925;
+  --panel-2:#1a2030;
+  --purple:#9d4edd;
+  --purple-2:#7b2cbf;
+  --text:#e8eaf0;
+  --muted:#aeb3c2;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 500px at 60% -10%, rgba(199,125,255,.10), transparent 60%),
+    radial-gradient(800px 380px at -10% 120%, rgba(123,44,191,.08), transparent 60%),
+    var(--bg);
+}
+
+.header{
+  position:fixed; inset:0; height:64px; z-index:10;
+  display:flex; align-items:center; padding:0 28px;
+  background:linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0)), var(--panel);
+  border-bottom:1px solid rgba(199,125,255,.22);
+}
+.brand{ font-weight:900; font-size:1.35rem; color:var(--purple); }
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding: 0 20px;
+  position:relative;
+}
+
+.hero::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:
+    linear-gradient(to top, rgba(14,17,23,.92), rgba(14,17,23,.4)),
+    var(--hero-image) center/cover no-repeat;
+}
+
+.card{
+  width:min(820px, 96%);   /* AÚN MÁS GRANDE */
+  background: var(--panel);
+  border:1.5px solid rgba(199,125,255,.35);
+  border-radius: 28px;
+  padding:72px 70px;       /* Más espacio interior */
+  box-shadow: 0 38px 95px rgba(0,0,0,.65);
+  transition: .3s ease;
+}
+
+
+
+
+.title{ display:flex; align-items:center; gap:18px; margin-bottom:22px; }
+.icon{ width:58px; height:58px; border:3px solid var(--purple); border-radius:50%; }
+
+.form{ display:grid; gap:16px; }
+
+/* --- 👇 ESTILOS BÁSICOS PARA INPUT AGREGADOS/CORREGIDOS 👇 --- */
+
+.input,
+.form input[type="email"], /* Para asegurar el estilo en inputs nativos */
+.form input[type="password"] {
+  padding:1.35rem 1.35rem;
+  font-size:1.12rem;
+  /* Aplicar colores del tema */
+  background-color: var(--panel-2); /* Fondo oscuro */
+  color: var(--text); /* Texto claro */
+  border: 1.5px solid var(--muted); /* Borde suave */
+  border-radius: 14px; /* Bordes redondeados */
+  outline: none; /* Quitar el outline por defecto del navegador */
+  width: 100%; /* Asegurar que ocupe todo el ancho */
+}
+
+.input:focus,
+.form input[type="email"]:focus,
+.form input[type="password"]:focus { 
+    border-color:var(--purple); 
+}
+
+/* --- 👆 ESTILOS BÁSICOS PARA INPUT AGREGADOS/CORREGIDOS 👆 --- */
+
+.title h1{
+  font-size:2.6rem;
+}
+
+.btn{
+  padding:1.25rem;
+  font-size:1.05rem;
+}
+
+.actions{ display:grid; gap:12px; }
+.btn{
+  padding:1rem; border-radius:14px; font-weight:800; cursor:pointer;
+  color:white; border:none;
+}
+.btn-primary{ background:var(--purple); }
+.btn-primary:hover{ background:var(--purple-2); }
+
+.link{ text-align:center; color:var(--muted); text-decoration:none; }
+.link:hover{ text-decoration:underline; }
+
+.bottom{ display:flex; justify-content:space-between; margin-top:12px; }
+.muted{ color:var(--muted); }
+
+.checkbox{
+  display:flex; align-items:center; gap:8px; cursor:pointer;
+}
+.hero {
+  margin-top: 64px; /* misma altura del header */
+}
+
+/* Evitar que el autofill pinte blanco/amarillo los inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+-webkit-text-fill-color: var(--text) !important;
+caret-color: var(--text);
+/* “repintamos” el fondo con un inset gigantesco */
+-webkit-box-shadow: 0 0 0 1000px var(--panel-2) inset !important;
+box-shadow: 0 0 0 1000px var(--panel-2) inset !important;
+/* evita parpadeos de color en algunos WebKit */
+transition: background-color 9999s ease-out 0s;
+}
+
+/* Ajuste opcional: borde al hacer autofill para que combine con tu tema */
+input:-webkit-autofill {
+border-color: var(--purple-2) !important;
+}
+
+/* Si Safari muestra un botón de credenciales dentro del input y rompe el layout */
+input::-webkit-credentials-auto-fill-button {
+visibility: hidden;
+display: none !important;
+pointer-events: none;
+position: absolute;
+}

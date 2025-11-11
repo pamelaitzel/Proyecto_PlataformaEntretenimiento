@@ -1,0 +1,407 @@
+/* =========================
+   VARIABLES / BASE
+   ========================= */
+   html, body, #root { height: 100%; }
+
+   :root {
+    --bg: #0d0115;
+    --panel: #1e1333;
+    --panel-2: #271941;
+    --violet: #a872ff;
+    --violet-2: #9b67ff;
+    --text: #f0f0f0;
+    --muted: #c9ced8;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  html,
+  body,
+  #root,
+  #app {
+    height: 100%;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  
+  /* ======= Fondo con glow ======= */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(72vmax 48vmax at 58% 24%, rgba(167, 114, 255, 0.16), transparent 60%),
+      radial-gradient(60vmax 40vmax at 10% 85%, rgba(18, 5, 30, 0.55), transparent 65%);
+    z-index: 0;
+  }
+  
+  /* ======= Marca superior (VISIONPLUS) ======= */
+  .vp-brand {
+    position: fixed;
+    top: 22px;
+    left: 24px;
+    z-index: 2;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: var(--violet);
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    text-shadow: 0 0 14px rgba(168, 114, 255, 0.25);
+    user-select: none;
+  }
+  
+  /* Línea brillante arriba */
+  .vp-top-edge {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(168, 114, 255, 0.45) 20%,
+      rgba(168, 114, 255, 0.65) 50%,
+      rgba(168, 114, 255, 0.45) 80%,
+      transparent 100%
+    );
+    pointer-events: none;
+    filter: blur(0.2px);
+    opacity: 0.6;
+  }
+  
+  /* Glow morado superior */
+  .vp-bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(64vmax 42vmax at 55% -8%, rgba(168, 114, 255, 0.22), transparent 65%),
+      radial-gradient(38vmax 26vmax at 15% 18%, rgba(98, 62, 150, 0.3), transparent 70%);
+  }
+  
+  /* =========================
+     HERO / CARD
+     ========================= */
+  .vp-hero {
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .vp-card {
+    width: min(95%, 560px);
+    padding: 56px 48px 36px;
+    border-radius: 28px;
+    background: var(--panel);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: left;
+  }
+  
+  /* =========================
+     TÍTULO + ICONO
+     ========================= */
+  .vp-title-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 0 0 25px 0;
+  }
+  
+  .vp-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 4px solid var(--violet);
+  }
+  
+  .copy h1 {
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1.05;
+    margin: 0;
+    color: var(--violet);
+  }
+  
+  /* =========================
+     FORMULARIO
+     ========================= */
+  .vp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 0 0 10px;
+    width: 100%;
+  }
+  
+  .vp-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .vp-label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    opacity: 0.85;
+  }
+  
+  .vp-input {
+    height: 50px;
+    padding: 12px 16px;
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #e8eaf0;
+    font-size: 1rem;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  
+  .vp-input::placeholder {
+    color: #9aa3b2;
+  }
+  
+  .vp-input:focus {
+    outline: none;
+    border-color: var(--violet);
+    box-shadow: 0 0 0 2px rgba(168, 114, 255, 0.2);
+  }
+  
+  .vp-btn {
+    width: 100%;
+    height: 50px;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    margin-top: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.25s, box-shadow 0.25s, transform 0.05s;
+  }
+  
+  .vp-btn-primary {
+    background: var(--violet);
+    color: var(--bg);
+    letter-spacing: 0.2px;
+  }
+  
+  .vp-btn-primary:hover {
+    background: var(--violet-2);
+  }
+  
+  .vp-btn-primary:active {
+    transform: translateY(1px);
+  }
+  
+  /* =========================
+     OLVIDASTE CONTRASEÑA
+     ========================= */
+  .vp-forgot {
+    margin: 5px 0 20px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--violet);
+  }
+  
+  .vp-forgot a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  .vp-forgot a:hover {
+    text-decoration: underline;
+    color: var(--violet-2);
+  }
+  
+  /* =========================
+     BOTTOM BAR
+     ========================= */
+  .vp-bottom {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 16px;
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 1rem;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .vp-bottom .left-note {
+    opacity: 0.95;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  
+  /* ===== Checkbox ===== */
+  .vp-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  
+  .vp-checkbox-right {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+  
+  .vp-checkbox-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .vp-custom-checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid var(--muted);
+    background: transparent;
+    position: relative;
+    transition: 0.2s;
+    flex-shrink: 0;
+  }
+  
+  .vp-checkbox-input:checked + .vp-custom-checkbox {
+    background: var(--violet);
+    border-color: var(--violet);
+  }
+  
+  .vp-checkbox-input:checked + .vp-custom-checkbox::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    width: 5px;
+    height: 8px;
+    border: solid var(--bg);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+  
+  /* ===== Foco accesible ===== */
+  .vp-checkbox:has(.vp-checkbox-input:focus-visible) .vp-custom-checkbox {
+    box-shadow: 0 0 0 3px rgba(168, 114, 255, 0.35);
+  }
+  
+  /* =========================
+     RESPONSIVE
+     ========================= */
+  @media (max-width: 900px) {
+    .vp-card {
+      padding: 48px;
+      max-width: 90%;
+    }
+  }
+  
+  @media (max-width: 720px) {
+    .vp-card {
+      padding: 36px;
+    }
+    .copy h1 {
+      font-size: clamp(2rem, 6vw, 2.5rem);
+    }
+    .vp-bottom {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 10px;
+    }
+    .vp-checkbox-right {
+      justify-content: center;
+    }
+  }
+  
+  @media (max-width: 550px) {
+    .vp-card {
+      padding: 25px;
+      width: 95%;
+    }
+    .vp-form {
+      gap: 12px;
+    }
+    .vp-input,
+    .vp-btn {
+      font-size: 1rem;
+    }
+  }
+  /* =========================
+   🚑 PARCHE ANTI-CONFLICTOS (pegar al FINAL)
+   Forzamos centrado aunque haya Bulma/Bootstrap u otros estilos.
+   ========================= */
+
+/* 1) Si ya usas las clases con prefijo vp- */
+.vp-hero{
+    min-height: 100dvh;
+    display: grid !important;       /* más fuerte que flex ajeno */
+    place-items: center !important; /* centra vertical y horizontal */
+    padding: 24px !important;
+  }
+  .vp-card{
+    margin: 0 !important;
+  }
+  
+  /* 2) Modo compatibilidad por si tu JSX aún trae clases antiguas */
+  main.hero{
+    min-height: 100dvh;
+    display: grid !important;
+    place-items: center !important;
+    padding: 24px !important;
+  }
+  main.hero .hero-inner{
+    width: min(95%, 560px) !important;
+    padding: 56px 48px 36px !important;
+    border-radius: 28px !important;
+    background: var(--panel) !important;
+    box-shadow:
+      0 20px 40px rgba(0,0,0,.55),
+      0 0 0 1px rgba(255,255,255,.04) inset !important;
+  }
+  
+  /* 3) Último recurso (desactivar cualquier regla de layout que empuje a la izquierda) */
+  .vp-hero, main.hero{
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  
+  /* 4) Si aun así algo raro pasa, centra la tarjeta por posición fija (ultra robusto):
+        Descomenta estas 3 líneas. */
+  /*
+  .vp-card, .hero-inner{
+    position: fixed !important;
+    left: 50vw; top: 50vh; transform: translate(-50%, -50%) !important;
+  }
+  */
+  
